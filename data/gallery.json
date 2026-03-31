@@ -1,0 +1,40 @@
+{
+  "images": [
+    {
+      "id": "gal-1",
+      "src": "https://picsum.photos/800/600?random=1",
+      "alt": "Students coding during 24Hr Hackathon",
+      "category": "Hackathons"
+    },
+    {
+      "id": "gal-2",
+      "src": "https://picsum.photos/800/800?random=2",
+      "alt": "Web3 Seminar Guest Speaker",
+      "category": "Seminars"
+    },
+    {
+      "id": "gal-3",
+      "src": "https://picsum.photos/600/800?random=3",
+      "alt": "100 Days of Code Workshop Group Photo",
+      "category": "Workshops"
+    },
+    {
+      "id": "gal-4",
+      "src": "https://picsum.photos/800/500?random=4",
+      "alt": "Hackathon Winners Presentation",
+      "category": "Hackathons"
+    },
+    {
+      "id": "gal-5",
+      "src": "https://picsum.photos/800/1000?random=5",
+      "alt": "Hands-on DSA Session",
+      "category": "Workshops"
+    },
+    {
+      "id": "gal-6",
+      "src": "https://picsum.photos/1000/800?random=6",
+      "alt": "Open Source Contribution Talk",
+      "category": "Seminars"
+    }
+  ]
+}

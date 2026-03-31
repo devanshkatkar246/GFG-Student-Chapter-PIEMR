@@ -1,0 +1,36 @@
+{
+  "events": [
+    {
+      "id": "event-1",
+      "title": "100 Days of Code Bootcamp",
+      "date": "April 15, 2024",
+      "description": "Launch your coding journey with our intensive 100-day bootcamp covering DSA, Web Dev, and App Dev fundamentals.",
+      "category": "Workshops",
+      "formLink": "https://docs.google.com/forms/d/e/1FAIpQLSc_fake_link/viewform?embedded=true"
+    },
+    {
+      "id": "event-2",
+      "title": "Web3 & Blockchain Demystified",
+      "date": "May 2, 2024",
+      "description": "An expert-led session breaking down smart contracts, decentralized apps, and the future of internet technology.",
+      "category": "Seminars",
+      "formLink": "https://docs.google.com/forms/d/e/1FAIpQLSc_fake_link/viewform?embedded=true"
+    },
+    {
+      "id": "event-3",
+      "title": "Hack The Future: 24Hr",
+      "date": "May 20, 2024",
+      "description": "Our flagship 24-hour hackathon. Build innovative solutions for real-world problems and win exciting prizes.",
+      "category": "Hackathons",
+      "formLink": "https://docs.google.com/forms/d/e/1FAIpQLSc_fake_link/viewform?embedded=true"
+    },
+    {
+      "id": "event-4",
+      "title": "Mastering Git & GitHub",
+      "date": "June 5, 2024",
+      "description": "A hands-on workshop covering version control, branching strategies, and open source contributions.",
+      "category": "Workshops",
+      "formLink": "https://docs.google.com/forms/d/e/1FAIpQLSc_fake_link/viewform?embedded=true"
+    }
+  ]
+}
