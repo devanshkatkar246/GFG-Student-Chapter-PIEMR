@@ -84,68 +84,129 @@ export default function AboutSection() {
           </div>
         </motion.div>
 
-        {/* Right: Visual / Lead Feature */}
+        {/* Right: Modern Tech Visual */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, x: 50 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
           style={{ 
             position: "relative", 
             width: "100%", 
             height: "500px", 
-            borderRadius: "32px", 
-            overflow: "hidden",
-            backgroundColor: "var(--bg-secondary)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            border: "1px solid var(--border)"
           }}
-          className="glow-shadow"
         >
-          {/* Subtle Background pattern/glow */}
+          {/* Abstract Glowing Background */}
           <div style={{
-            position: "absolute", inset: 0,
+            position: "absolute", inset: "10%",
             background: "radial-gradient(circle at center, var(--gfg-green-glow) 0%, transparent 70%)",
-            opacity: 0.4,
+            opacity: 0.5,
+            filter: "blur(40px)",
             zIndex: 0
           }} />
 
-          {/* Centered Lead Image in a circular frame */}
-          <div style={{
-            position: "relative",
-            width: "280px",
-            height: "280px",
-            borderRadius: "50%",
-            border: "4px solid var(--gfg-green)",
-            padding: "8px",
-            zIndex: 1,
-            backgroundColor: "var(--bg-primary)"
-          }}>
-            <div style={{ width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden", position: "relative" }}>
-              <Image 
-                src="/hritik.png" 
-                alt="GFG PIEMR Lead" 
-                fill 
-                style={{ objectFit: "cover" }} 
-              />
+          {/* Floating Glassmorphic Terminal Card */}
+          <motion.div
+            animate={{ y: [0, -15, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            style={{
+              position: "relative",
+              width: "400px",
+              height: "280px",
+              backgroundColor: "rgba(10, 15, 10, 0.7)",
+              backdropFilter: "blur(12px)",
+              borderRadius: "16px",
+              border: "1px solid rgba(46, 204, 113, 0.2)",
+              padding: "1.5rem",
+              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
+              zIndex: 2,
+              overflow: "hidden"
+            }}
+          >
+            {/* Terminal Header */}
+            <div style={{ display: "flex", gap: "8px", marginBottom: "1.5rem" }}>
+              <div style={{ width: "12px", height: "12px", borderRadius: "50%", backgroundColor: "#ff5f56" }} />
+              <div style={{ width: "12px", height: "12px", borderRadius: "50%", backgroundColor: "#ffbd2e" }} />
+              <div style={{ width: "12px", height: "12px", borderRadius: "50%", backgroundColor: "#27c93f" }} />
+              <div style={{ marginLeft: "auto", fontSize: "0.75rem", color: "var(--text-secondary)", fontFamily: "monospace" }}>bash — 80x24</div>
             </div>
-          </div>
 
-          {/* Bottom labeling */}
+            {/* Code Content */}
+            <pre style={{ 
+              fontFamily: "'Fira Code', monospace", 
+              fontSize: "0.9rem", 
+              color: "var(--text-primary)",
+              lineHeight: 1.6
+            }}>
+              <span style={{ color: "var(--gfg-green)" }}>const</span> <span style={{ color: "#74b9ff" }}>chapter</span> = {"{"} <br />
+              &nbsp;&nbsp;<span style={{ color: "#a29bfe" }}>name:</span> <span style={{ color: "#fab1a0" }}>'GFG PIEMR'</span>, <br />
+              &nbsp;&nbsp;<span style={{ color: "#a29bfe" }}>mission:</span> <span style={{ color: "#fab1a0" }}>'Innovation'</span>, <br />
+              &nbsp;&nbsp;<span style={{ color: "#a29bfe" }}>status:</span> <span style={{ color: "#fab1a0" }}>'Active'</span> <br />
+              {"}"}; <br />
+              <br />
+              <span style={{ color: "var(--gfg-green)" }}>chapter</span>.<span style={{ color: "#fdcb6e" }}>deploy</span>();
+            </pre>
+            
+            {/* Decorative Grid Pattern inside card */}
+            <div style={{
+              position: "absolute", top: 0, right: 0, bottom: 0, left: 0,
+              backgroundImage: "radial-gradient(var(--gfg-green) 1px, transparent 0)",
+              backgroundSize: "20px 20px",
+              opacity: 0.05,
+              pointerEvents: "none"
+            }} />
+          </motion.div>
+
+          {/* Blurred Glow behind terminal */}
           <div style={{
             position: "absolute",
-            bottom: "2rem",
-            left: "50%",
-            transform: "translateX(-50%)",
-            textAlign: "center",
-            zIndex: 2
-          }}>
-            <h4 style={{ color: "var(--text-primary)", fontWeight: 700, fontSize: "1.25rem" }}>Hritik Jaiswal</h4>
-            <p style={{ color: "var(--gfg-green)", fontWeight: 600, textTransform: "uppercase", fontSize: "0.85rem", letterSpacing: "1px", marginTop: "4px" }}>Chapter Lead</p>
-          </div>
+            width: "300px", height: "300px",
+            background: "var(--gfg-green)",
+            borderRadius: "50%",
+            filter: "blur(100px)",
+            opacity: 0.15,
+            zIndex: 1
+          }} />
+
+          {/* Auxiliary Floating Elements */}
+          <motion.div
+            animate={{ x: [0, 10, 0], y: [0, 20, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            style={{
+              position: "absolute", top: "15%", right: "15%",
+              width: "60px", height: "60px",
+              backgroundColor: "rgba(46, 204, 113, 0.1)",
+              borderRadius: "12px",
+              border: "1px solid rgba(46, 204, 113, 0.3)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              color: "var(--gfg-green)",
+              zIndex: 3
+            }}
+          >
+            <Code size={24} />
+          </motion.div>
+
+          <motion.div
+            animate={{ x: [0, -15, 0], y: [0, -10, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            style={{
+              position: "absolute", bottom: "20%", left: "10%",
+              width: "80px", height: "80px",
+              backgroundColor: "rgba(46, 204, 113, 0.05)",
+              borderRadius: "50%",
+              border: "1px solid rgba(46, 204, 113, 0.2)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              color: "var(--gfg-green)",
+              zIndex: 3
+            }}
+          >
+            <Zap size={32} />
+          </motion.div>
         </motion.div>
+
       </div>
     </section>
   );

@@ -4,33 +4,8 @@ import { motion } from "framer-motion";
 import MemberCard from "@/components/ui/MemberCard";
 import Button from "@/components/ui/Button";
 
-// Dynamic data object extracted from poster
-const teamData = {
-  lead: {
-    name: "Hritik Jaiswal",
-    role: "Lead",
-    image: "/hritik.png",
-    linkedin: "#", // Add real link later
-    github: "#"
-  },
-  core: [
-    {
-      name: "Rishabh Kushwah",
-      role: "Co Lead",
-      image: "/rishabhkush.png",
-    },
-    {
-      name: "Shivya Tiwari",
-      role: "PR & Outreach Head",
-      image: "/Shivya Tiwari.png",
-    },
-    {
-      name: "Satwik Misra",
-      role: "Design & Branding Head",
-      image: "/Satwik.jpg",
-    }
-  ]
-};
+import { teamData } from "@/data/team";
+
 
 export default function TeamPreview() {
   return (
@@ -83,9 +58,11 @@ export default function TeamPreview() {
 
           {/* Sibling Card for Co-Lead (Highlight but with Co-Lead data) */}
           <MemberCard 
-            name={teamData.core[0].name}
-            role={teamData.core[0].role}
-            image={teamData.core[0].image}
+            name={teamData.coLead.name}
+            role={teamData.coLead.role}
+            image={teamData.coLead.image}
+            linkedin={teamData.coLead.linkedin}
+            github={teamData.coLead.github}
             highlight={true}
             delay={0.2}
           />

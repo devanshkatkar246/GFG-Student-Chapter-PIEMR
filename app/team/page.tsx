@@ -56,7 +56,7 @@ export default function TeamPage() {
       {/* 🌟 Section 1: Lead Selection */}
       <section className="container" style={{ padding: "6rem 1.5rem 3rem 1.5rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "4rem" }}>
-          <h2 style={{ fontSize: "clamp(2rem, 3vw, 2.5rem)", color: "var(--text-primary)", fontFamily: "Space Grotesk", whiteSpace: "nowrap" }}>
+          <h2 style={{ fontSize: "clamp(2rem, 3vw, 2.5rem)", color: "var(--text-primary)", fontFamily: "Space Grotesk" }}>
             Chapter <span style={{ color: "var(--gfg-green)" }}>Leads</span>
           </h2>
           <div style={{ flex: 1, height: "1px", backgroundColor: "var(--border)" }} />
@@ -95,55 +95,34 @@ export default function TeamPage() {
         </div>
       </section>
 
-      {/* 🔮 Section 2: Core Team */}
-      <section className="container" style={{ padding: "4rem 1.5rem 2rem 1.5rem" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "4rem" }}>
-          <div style={{ flex: 1, height: "1px", backgroundColor: "var(--border)" }} />
-          <h2 style={{ fontSize: "clamp(2rem, 3vw, 2.5rem)", color: "var(--text-primary)", fontFamily: "Space Grotesk", whiteSpace: "nowrap" }}>
-            Core <span style={{ color: "var(--gfg-green)" }}>Team</span>
-          </h2>
-        </div>
-
-        <div style={{ 
-          display: "grid", 
-          gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", 
-          gap: "2.5rem" 
-        }}>
-          {teamData.core.map((member, index) => (
-            <MemberCard 
-              key={member.name}
-              {...member}
-              delay={index * 0.1}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* 🔹 Section 3: Core Members */}
-      {teamData.coreMembers && (
-        <section className="container" style={{ padding: "4rem 1.5rem 6rem 1.5rem" }}>
+      {/* 🔹 Team-Wise Structure */}
+      {teamData.teams.map((team, teamIndex) => (
+        <section key={team.name} className="container" style={{ padding: "4rem 1.5rem 2rem 1.5rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "4rem" }}>
+             {teamIndex % 2 !== 0 && <div style={{ flex: 1, height: "1px", backgroundColor: "var(--border)" }} />}
             <h2 style={{ fontSize: "clamp(2rem, 3vw, 2.5rem)", color: "var(--text-primary)", fontFamily: "Space Grotesk", whiteSpace: "nowrap" }}>
-              Core <span style={{ color: "var(--gfg-green)" }}>Members</span>
+              {team.name.split(' ')[0]} <span style={{ color: "var(--gfg-green)" }}>{team.name.split(' ').slice(1).join(' ')}</span>
             </h2>
-            <div style={{ flex: 1, height: "1px", backgroundColor: "var(--border)" }} />
+            {teamIndex % 2 === 0 && <div style={{ flex: 1, height: "1px", backgroundColor: "var(--border)" }} />}
           </div>
 
           <div style={{ 
             display: "grid", 
-            gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", 
+            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", 
             gap: "2.5rem" 
           }}>
-            {teamData.coreMembers.map((member, index) => (
+            {team.members.map((member, index) => (
               <MemberCard 
                 key={member.name}
                 {...member}
+                highlight={member.role === "Team Head"}
                 delay={index * 0.1}
               />
             ))}
           </div>
         </section>
-      )}
+      ))}
+
 
 
       {/* 📸 Section 4: Team Poster */}
